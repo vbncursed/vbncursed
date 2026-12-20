@@ -2,7 +2,7 @@
 <p align="center"><b>Go Backend Engineer</b> · gRPC · PostgreSQL · Redis · Kafka · React on the side</p>
 
 <p align="center">
-  <a href="https://vbncursed.fun"><img src="https://img.shields.io/badge/portfolio-vbncursed.fun-171717?style=for-the-badge" alt="Portfolio" /></a>
+  <a href="https://vbncursed.site"><img src="https://img.shields.io/badge/portfolio-vbncursed.site-171717?style=for-the-badge" alt="Portfolio" /></a>
   <a href="mailto:enrbyltw@gmail.com"><img src="https://img.shields.io/badge/email-enrbyltw%40gmail.com-7B3F9A?style=for-the-badge" alt="Email" /></a>
   <a href="https://t.me/vbncursed"><img src="https://img.shields.io/badge/telegram-%40vbncursed-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
 </p>
@@ -59,13 +59,13 @@ Go-разработчик с фокусом на backend и микросерви
 
 | Project | Stack | What it does |
 |---|---|---|
-| **[Experra2](https://vbncursed.fun/projects/experra2)** | Go · gRPC · PostgreSQL · React 19 | Миграция .NET-стека (WCF + WPF) на 15 gRPC-сервисов (~225k LOC Go, 127 proto) под единым `grpc-gateway v2`. p95 ~3×, RAM на сервис ~70 МБ vs ~350 МБ на легаси. |
-| **[MPC-2FA](https://vbncursed.fun/projects/mpc-2fa)** | Go · Shamir SSS · gRPC · Next.js 16 | Распределенное хранение TOTP-секретов: Shamir 2-of-3 в GF(256), AES-256-GCM, mTLS, JWT RS256. Shamir и TOTP (RFC 6238) написаны с нуля. |
-| **[Rask.pro](https://vbncursed.fun/projects/rask)** | Go · Kafka · PostgreSQL · ClickHouse | Аналитика продавцов маркетплейсов. p95 ~8×, образы Docker ~25×, GC-паузы 120 → 15 мс. |
-| **[Monopoly Tracker](https://vbncursed.fun/projects/monopoly-tracker)** | Swift 6.2 · SwiftUI · SwiftData | iOS-приложение для учета партии. Журнал транзакций как single source of truth, cold launch 305 мс, бандл 3.4 МБ. |
-| **[Andrey 3D Viewer](https://vbncursed.fun/projects/andrey)** | Go · gRPC · Redis Streams · Three.js · React 19 | Браузерный вьюер и редактор тяжёлых OBJ-моделей (100+ МБ). 10 gRPC-сервисов + серверный конвейер OBJ→GLB (Draco-сжатие · KTX2-текстуры · LOD 50/25%); браузер грузит компактные бинарники вместо ASCII. Прогрессивная загрузка: грубый LOD сразу, полный фоном, первый кадр вчетверо быстрее. Scene-bundle 4 запроса → 1, SSE вместо polling. |
+| **[Experra2](https://vbncursed.site/projects/experra2)** | Go · gRPC · PostgreSQL · React 19 | Миграция .NET-стека (WCF + WPF) на 15 gRPC-сервисов (~225k LOC Go, 127 proto) под единым `grpc-gateway v2`. p95 ~3×, RAM на сервис ~70 МБ vs ~350 МБ на легаси. |
+| **[MPC-2FA](https://vbncursed.site/projects/mpc-2fa)** | Go · Shamir SSS · gRPC · Next.js 16 | Распределенное хранение TOTP-секретов: Shamir 2-of-3 в GF(256), AES-256-GCM, mTLS, JWT RS256. Shamir и TOTP (RFC 6238) написаны с нуля. |
+| **[Rask.pro](https://vbncursed.site/projects/rask)** | Go · Kafka · PostgreSQL · ClickHouse | Аналитика продавцов маркетплейсов. p95 ~8×, образы Docker ~25×, GC-паузы 120 → 15 мс. |
+| **[Monopoly Tracker](https://vbncursed.site/projects/monopoly-tracker)** | Swift 6.2 · SwiftUI · SwiftData | iOS-приложение для учета партии. Журнал транзакций как single source of truth, cold launch 305 мс, бандл 3.4 МБ. |
+| **[Andrey 3D Viewer](https://vbncursed.site/projects/andrey)** | Go · gRPC · Redis Streams · Three.js · React 19 | Браузерный вьюер и редактор тяжёлых OBJ-моделей (100+ МБ). 10 gRPC-сервисов + серверный конвейер OBJ→GLB (Draco-сжатие · KTX2-текстуры · LOD 50/25%); браузер грузит компактные бинарники вместо ASCII. Прогрессивная загрузка: грубый LOD сразу, полный фоном, первый кадр вчетверо быстрее. Scene-bundle 4 запроса → 1, SSE вместо polling. |
 
-Полное портфолио: **[vbncursed.fun](https://vbncursed.fun)**
+Полное портфолио: **[vbncursed.site](https://vbncursed.site)**
 
 ---
 
