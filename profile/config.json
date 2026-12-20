@@ -1,0 +1,180 @@
+{
+  "username": "vbncursed",
+  "name": "EDUARD",
+  "role": "Go Backend Engineer",
+  "location": "Tyumen, Russia",
+  "about": [
+    {
+      "message": "Migrate WCF and WPF to Go gRPC services and a React UI",
+      "date": "now"
+    },
+    {
+      "message": "Study distributed systems and profile Go workloads",
+      "date": "ongoing"
+    },
+    {
+      "message": "Ship a browser viewer for large 3D models",
+      "date": "2026"
+    },
+    {
+      "message": "Start developing Go services commercially",
+      "date": "2025"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Go",
+      "icon": "Go"
+    },
+    {
+      "name": "gRPC",
+      "icon": "Grpc"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "Postgresql"
+    },
+    {
+      "name": "Redis",
+      "icon": "Redis"
+    },
+    {
+      "name": "Kafka",
+      "icon": "Apachekafka"
+    },
+    {
+      "name": "Docker",
+      "icon": "Docker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "Kubernetes"
+    },
+    {
+      "name": "Linux",
+      "icon": "Linux"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "Typescript"
+    },
+    {
+      "name": "React",
+      "icon": "React"
+    },
+    {
+      "name": "Rust",
+      "icon": "Rust"
+    },
+    {
+      "name": "Swift",
+      "icon": "Swift"
+    },
+    {
+      "name": "Python",
+      "icon": "Python"
+    },
+    {
+      "name": "ClickHouse",
+      "icon": "Clickhouse"
+    },
+    {
+      "name": "Prometheus",
+      "icon": "Prometheus"
+    },
+    {
+      "name": "Grafana",
+      "icon": "Grafana"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Experra2",
+      "url": "https://vbncursed.site/projects/experra2",
+      "description": "Migrated CostManager to 17 Go services. Key workflows went from ~450 to ~140 ms p95.",
+      "language": "Go",
+      "tags": [
+        "gRPC",
+        "PostgreSQL",
+        "React"
+      ]
+    },
+    {
+      "name": "RSSI",
+      "url": "https://vbncursed.site/projects/rssi",
+      "description": "Rebuilt a research knowledge base in Go and migrated 43 of 44 Django API routes.",
+      "language": "Go",
+      "tags": [
+        "gRPC",
+        "Django",
+        "SQLite"
+      ]
+    },
+    {
+      "name": "TerraScope",
+      "url": "https://github.com/vbncursed/rosneft",
+      "description": "3D scenes and virtual tours. First frame 4x faster with smaller preview textures.",
+      "language": "Go",
+      "tags": [
+        "gRPC",
+        "Redis Streams",
+        "React"
+      ]
+    },
+    {
+      "name": "LCC Calculator",
+      "url": "https://github.com/vbncursed/lcc",
+      "description": "Ported an Excel model for pipeline life-cycle costs to a Rust and React web app.",
+      "language": "Rust",
+      "tags": [
+        "gRPC",
+        "React",
+        "Excel"
+      ]
+    },
+    {
+      "name": "Rask.pro",
+      "url": "https://rask.pro/",
+      "description": "Marketplace analytics. Cut heavy query p95 from ~2.5 s to ~300 ms.",
+      "language": "Go",
+      "tags": [
+        "Kafka",
+        "PostgreSQL",
+        "ClickHouse"
+      ]
+    },
+    {
+      "name": "car172",
+      "url": "https://github.com/vbncursed/car172",
+      "description": "Used-car inventory with filters and a dealership admin panel.",
+      "language": "Go",
+      "tags": [
+        "GraphQL",
+        "gRPC",
+        "React"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "Portfolio",
+      "url": "https://vbncursed.site",
+      "icon": "Globe"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/vbncursed",
+      "icon": "Github"
+    },
+    {
+      "name": "Telegram",
+      "url": "https://t.me/vbncursed",
+      "icon": "Telegram"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:enrbyltw@gmail.com",
+      "icon": "Mail"
+    }
+  ]
+}

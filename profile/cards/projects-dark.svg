@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="83" viewBox="0 0 1280 83" role="img">
+<title>Selected projects</title>
+<style>
+@font-face{font-family:JetBrains;src:url(data:font/woff2;base64,d09GMgABAAAAAAUoABAAAAAACeQAAATOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbHhwoBmA/U1RBVEwAZBEICogohnoLIAABNgIkAzwEIAWEKAcgDAcbBAjILgacMh91xOUSh7iMSF50JOx8EceLh/9f+98+d+bZnYeZRhbJNeLR6rf0GiHR8KYWEosomshWmQOd6ypocAl466SkkmIVxCypQiqorSI6vtskYpMPy/8IvK3zWS3jxBXH7oLKqP8B2mH3f1l+4f+5nN5vbcAxsRdQWcRhds1FxYfZWIPCMM0XrknjecAbCzSyQLSldoHegeHZrQh0AUkpJKHUEFraQtYVAtlUYRhbswoqwFkJtQCwzE9sTPNTn4ut3VbwAJz9ZTrC+KdB6sUaANv75XEKsMgASHQUqmHtti0A3pipuzj6/57kiODPBMb1/4k0P33FTH0hAgljTWTuVVw1mroZwLlLrTTDUxiLrRBSjAQIJIhG/CXekY4AIKHAWFwbKqk9wEjAOjRTOb02NLvu+v8OT3FsOhPcOXu2SvU2rBcgkVFrBLQwffZIEIcB4inoeibMKEmqjXRxCWLJ9ECPkOwxYvTwoOEBy3zdWic/fgykz5Cpx5gY0qoVZ+J9OsYqXSeO6+SCvo5XfvigT9+jmQD8rpy+jUzdSETnoM4aWFxVMZAyR17S977KQo+MeAXk2Ae6pFQJNR8PZNx1UsHhgyi+mWVRhpVeV/dEv+jFFYK4U58yl6p0QFQLUUcHjM+TzuDkSqjHwCHEA458Zk18udORjYmYZe+o34BHfJslwxjpy7FOJ52zropKJae+hLjQuxeam/PHsT5a7pJnFivq0tuxTHkaoZIlcZ5t1ocUB1RZC1PwWipJq+tvh7qL4ocy/JKQ82yrIbTYv9JWlKpoMGIg6mgNmLRFNa+WNhswLdVnZNbSwssS2ZF8QX4sk1wW0szaPiOwO/spW/NWC2Ur1xbnqUzBzLEd+mu7OdCkKs6LaJSck8/Lz0nwO8Q8cQeWdDS6ZLw5Y16FN+mSNVoqGW9SkRXC1FeEaN7WjmT2lYVrolOUKkKRokoN/gv239dNyr7J9r9ThWyqr9MAQ2vyE7n52JsrJCpBkyNPkcBraykJ3qyaVeNNlES7kGpSz6rw5hM0TbI7ilnitkz6jJhVPIf9962DJXnactLaspXBbyjB5JpSnSdZnfB7xDxxBpfc817yHpyebzKHoBm1hXWFNQa6Oc4WpjyH4+eJeghqK4/EYepUmvDi8JICo9D7V7Ncq93LcnIKyLLW+CpDkaOKlr1IiBcdRkc09uQgDW5VBbnFhmoDmLaXl+Zy1sn1rYtbn8hPHIVslQTeUMxyJLoc094oGrkMaT5HNA0/Amw4UBfEm8JDIK0vB8Yi/jePSPnnzCp+wacPNzbh08f3v6/8H5dqWH/QlEDwB7nTEYByEtQFGArLiL2lrgaVYhGxoj587TDMkPRNgG8CI1xD2wM0+Z5XSKj0UIiygxf4aYrCYjdEyXB3RIXN7PUlLGqYrErYtJAwIuiabUKDOB5GEPOvHckV+9hYtLLK1a0VzYxSSE/HrIdFNT0zI5NuefS6qXVqZWbVpZCNlY0AH6osnQDe/C4KI4RJkjQOjlIeNSU/KLMYzX60Vp0ULtRXRnM1bOwGdD4ggMKIaz+qYgf6CnjNKtHJpo0eRTtLpUc3E5tOLFsiz13d7LoQRESMzGBoD5IQ9cGtRBLaFT0d42ApNKuDASH4Sfi/lTMA) format('woff2')}
+text{font-family:JetBrains,monospace}
+
+.motion{transform-box:fill-box;transform-origin:center;animation:12s both infinite}
+.pop{animation-name:pop}.drop{animation-name:drop}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}
+.fade{animation-name:fade}.shine{opacity:0;animation-name:shine}
+@keyframes pop{0%,2%{opacity:0;transform:scale(.35)}9%,91%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.35)}}
+@keyframes drop{0%,2%{opacity:0;transform:translateY(-15px)}9%,91%{opacity:1;transform:translateY(0)}98%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes flip{0%,2%{opacity:0;transform:scaleX(.05)}10%,91%{opacity:1;transform:scaleX(1)}98%,100%{opacity:0;transform:scaleX(.05)}}
+@keyframes draw{0%,2%{transform:scaleY(0)}10%,91%{transform:scaleY(1)}98%,100%{transform:scaleY(0)}}
+@keyframes fade{0%,2%{opacity:0}9%,91%{opacity:1}98%,100%{opacity:0}}
+@keyframes shine{0%,19%,45%,100%{opacity:0}28%{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
+
+</style>
+<rect x="1" y="1" width="1278" height="81" rx="24" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+<g class="motion fade" style="animation-delay:125ms"><rect x="40" y="36" width="10" height="10" rx="2" fill="#FF797B" /><text x="63" y="49" font-size="22" fill="#FBF3EC" >Selected projects</text></g>
+</svg>
