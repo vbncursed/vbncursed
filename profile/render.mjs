@@ -212,15 +212,16 @@ const projectIds = config.projects.map((project, index) => {
     return [
       icon(projectIcon, 33, 37, 25, theme.accent),
       label(project.name, 74, 57, 29),
-      label('->', 589, 57, 22, theme.accent, end),
-      show(lines.map((line, row) => label(line, 33, 101 + row * 24, 19, theme.secondary)).join(''), 'fade', 420),
-      show(square(34, 141, 12, languageColor(fallbackLanguages[project.language], theme.accent), 3)
-        + label(project.language, 55, 153, 17), 'pop', 580),
-      ...project.tags.map((tag, tagIndex) => {
+      label('->', 589, 57, 22, theme.secondary, end),
+      show(label('->', 589, 57, 22, theme.accent, end), 'fade', 130 + index * 170),
+      ...lines.map((line, row) => label(line, 33, 101 + row * 24, 19, theme.secondary)),
+      square(34, 141, 12, languageColor(fallbackLanguages[project.language], theme.accent), 3),
+      label(project.language, 55, 153, 17),
+      ...project.tags.map((tag) => {
         const width = tag.length * 10 + 22;
         const chip = box(tagX, 173, width, 28, theme.chip, 6) + label(tag, tagX + 11, 192, 15, theme.secondary);
         tagX += width + 9;
-        return show(chip, 'pop', 700 + tagIndex * 110);
+        return chip;
       }),
     ].join('');
   }, project.url);
