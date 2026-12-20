@@ -17,5 +17,5 @@ text{font-family:JetBrains,monospace}
 
 </style>
 <rect x="1" y="1" width="298" height="80" rx="24" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/>
-<g class="motion flip" style="animation-delay:130ms"><g transform="translate(24 25) scale(1.2916666666666667)"><path fill="none" stroke="#9A0B10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3c5 5 5 13 0 18 M12 3c-5 5-5 13 0 18"/></g><text x="71" y="50" font-size="25" fill="#1E0B0C" >Portfolio</text><text x="275" y="49" font-size="20" fill="#7A5E5A" text-anchor="end">-&gt;</text></g>
+<g transform="translate(24 25) scale(1.2916666666666667)"><path fill="none" stroke="#9A0B10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3c5 5 5 13 0 18 M12 3c-5 5-5 13 0 18"/></g><text x="71" y="50" font-size="25" fill="#1E0B0C" >Portfolio</text><text x="275" y="49" font-size="20" fill="#7A5E5A" text-anchor="end">-&gt;</text><g class="motion fade" style="animation-delay:130ms"><text x="275" y="49" font-size="20" fill="#9A0B10" text-anchor="end">-&gt;</text></g>
 </svg>

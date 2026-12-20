@@ -17,5 +17,5 @@ text{font-family:JetBrains,monospace}
 
 </style>
 <rect x="1" y="1" width="298" height="80" rx="24" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
-<g class="motion flip" style="animation-delay:640ms"><g transform="translate(24 25) scale(1.2916666666666667)"><path fill="none" stroke="#FF797B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3z M3 6l9 7 9-7"/></g><text x="71" y="50" font-size="25" fill="#FBF3EC" >Email</text><text x="275" y="49" font-size="20" fill="#A98F8B" text-anchor="end">-&gt;</text></g>
+<g transform="translate(24 25) scale(1.2916666666666667)"><path fill="none" stroke="#FF797B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3z M3 6l9 7 9-7"/></g><text x="71" y="50" font-size="25" fill="#FBF3EC" >Email</text><text x="275" y="49" font-size="20" fill="#A98F8B" text-anchor="end">-&gt;</text><g class="motion fade" style="animation-delay:640ms"><text x="275" y="49" font-size="20" fill="#FF797B" text-anchor="end">-&gt;</text></g>
 </svg>

@@ -210,7 +210,8 @@ const projectIds = config.projects.map((project, index) => {
   return section(`project-${index + 1}`, half, 219, alt, (theme, label) => {
     let tagX = 33;
     return [
-      show(icon(projectIcon, 33, 37, 25, theme.accent) + label(project.name, 74, 57, 29), 'drop', 160),
+      icon(projectIcon, 33, 37, 25, theme.accent),
+      label(project.name, 74, 57, 29),
       label('->', 589, 57, 22, theme.accent, end),
       show(lines.map((line, row) => label(line, 33, 101 + row * 24, 19, theme.secondary)).join(''), 'fade', 420),
       show(square(34, 141, 12, languageColor(fallbackLanguages[project.language], theme.accent), 3)
@@ -226,8 +227,12 @@ const projectIds = config.projects.map((project, index) => {
 });
 
 const linkIds = config.links.map((link, index) => section(`link-${index + 1}`, small, 82, link.name,
-  (theme, label) => show(icon(link.icon, 24, 25, 31, theme.accent)
-    + label(link.name, 71, 50, 25) + label('->', 275, 49, 20, theme.secondary, end), 'flip', 130 + index * 170), link.url));
+  (theme, label) => [
+    icon(link.icon, 24, 25, 31, theme.accent),
+    label(link.name, 71, 50, 25),
+    label('->', 275, 49, 20, theme.secondary, end),
+    show(label('->', 275, 49, 20, theme.accent, end), 'fade', 130 + index * 170),
+  ].join(''), link.url));
 
 const footerId = section('footer', full, 135, 'git push origin main. Everything up-to-date.',
   (theme, label) => [
