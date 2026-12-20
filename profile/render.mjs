@@ -250,7 +250,8 @@ function picture(id) {
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${id}-light.svg">
   <img width="${percent}%" src="profile/cards/${id}-dark.svg" alt="${escape(alt)}">
 </picture>`;
-  return url ? `<a href="${escape(url)}">${markup}</a>` : markup;
+  // GitHub underlines whitespace between the tags inside a linked picture.
+  return url ? `<a href="${escape(url)}">${markup.replace(/>\s+</g, '><')}</a>` : markup;
 }
 
 const rows = [

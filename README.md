@@ -54,65 +54,25 @@
 </p>
 
 <p align="center">
-<a href="https://vbncursed.site/projects/experra2"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
-  <img width="49%" src="profile/cards/project-1-dark.svg" alt="Experra2. Migrated CostManager to 17 Go services. Key workflows went from ~450 to ~140 ms p95. Go, gRPC, PostgreSQL, React.">
-</picture></a>
-<a href="https://vbncursed.site/projects/rssi"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
-  <img width="49%" src="profile/cards/project-2-dark.svg" alt="RSSI. Rebuilt a research knowledge base in Go and migrated 43 of 44 Django API routes. Go, gRPC, Django, SQLite.">
-</picture></a>
+<a href="https://vbncursed.site/projects/experra2"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img width="49%" src="profile/cards/project-1-dark.svg" alt="Experra2. Migrated CostManager to 17 Go services. Key workflows went from ~450 to ~140 ms p95. Go, gRPC, PostgreSQL, React."></picture></a>
+<a href="https://vbncursed.site/projects/rssi"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img width="49%" src="profile/cards/project-2-dark.svg" alt="RSSI. Rebuilt a research knowledge base in Go and migrated 43 of 44 Django API routes. Go, gRPC, Django, SQLite."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/vbncursed/rosneft"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
-  <img width="49%" src="profile/cards/project-3-dark.svg" alt="TerraScope. 3D scenes and virtual tours. First frame 4x faster with smaller preview textures. Go, gRPC, Redis Streams, React.">
-</picture></a>
-<a href="https://github.com/vbncursed/lcc"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
-  <img width="49%" src="profile/cards/project-4-dark.svg" alt="LCC Calculator. Ported an Excel model for pipeline life-cycle costs to a Rust and React web app. Rust, gRPC, React, Excel.">
-</picture></a>
+<a href="https://github.com/vbncursed/rosneft"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img width="49%" src="profile/cards/project-3-dark.svg" alt="TerraScope. 3D scenes and virtual tours. First frame 4x faster with smaller preview textures. Go, gRPC, Redis Streams, React."></picture></a>
+<a href="https://github.com/vbncursed/lcc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img width="49%" src="profile/cards/project-4-dark.svg" alt="LCC Calculator. Ported an Excel model for pipeline life-cycle costs to a Rust and React web app. Rust, gRPC, React, Excel."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://rask.pro/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-5-light.svg">
-  <img width="49%" src="profile/cards/project-5-dark.svg" alt="Rask.pro. Marketplace analytics. Cut heavy query p95 from ~2.5 s to ~300 ms. Go, Kafka, PostgreSQL, ClickHouse.">
-</picture></a>
-<a href="https://github.com/vbncursed/car172"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-6-light.svg">
-  <img width="49%" src="profile/cards/project-6-dark.svg" alt="car172. Used-car inventory with filters and a dealership admin panel. Go, GraphQL, gRPC, React.">
-</picture></a>
+<a href="https://rask.pro/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-5-light.svg"><img width="49%" src="profile/cards/project-5-dark.svg" alt="Rask.pro. Marketplace analytics. Cut heavy query p95 from ~2.5 s to ~300 ms. Go, Kafka, PostgreSQL, ClickHouse."></picture></a>
+<a href="https://github.com/vbncursed/car172"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-6-light.svg"><img width="49%" src="profile/cards/project-6-dark.svg" alt="car172. Used-car inventory with filters and a dealership admin panel. Go, GraphQL, gRPC, React."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://vbncursed.site"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
-  <img width="23%" src="profile/cards/link-1-dark.svg" alt="Portfolio">
-</picture></a>
-<a href="https://github.com/vbncursed"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
-  <img width="23%" src="profile/cards/link-2-dark.svg" alt="GitHub">
-</picture></a>
-<a href="https://t.me/vbncursed"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
-  <img width="23%" src="profile/cards/link-3-dark.svg" alt="Telegram">
-</picture></a>
-<a href="mailto:enrbyltw@gmail.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
-  <img width="23%" src="profile/cards/link-4-dark.svg" alt="Email">
-</picture></a>
+<a href="https://vbncursed.site"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img width="23%" src="profile/cards/link-1-dark.svg" alt="Portfolio"></picture></a>
+<a href="https://github.com/vbncursed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img width="23%" src="profile/cards/link-2-dark.svg" alt="GitHub"></picture></a>
+<a href="https://t.me/vbncursed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img width="23%" src="profile/cards/link-3-dark.svg" alt="Telegram"></picture></a>
+<a href="mailto:enrbyltw@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img width="23%" src="profile/cards/link-4-dark.svg" alt="Email"></picture></a>
 </p>
 
 <p align="center">
