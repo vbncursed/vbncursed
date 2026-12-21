@@ -11,6 +11,7 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/about-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
   <img width="100%" src="profile/cards/about-dark.svg" alt="About. Migrate WCF and WPF to Go gRPC services and a React UI (now). Study distributed systems and profile Go workloads (ongoing). Ship a browser viewer for large 3D models (2026). Start developing Go services commercially (2025)">
@@ -31,7 +32,7 @@
   <source media="(max-width: 700px)" srcset="profile/cards/stats-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-  <img width="410" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,102. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
+  <img width="410" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,103. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
 </picture>
 <picture>
   <source media="(max-width: 700px)" srcset="profile/cards/languages-mobile.svg">
@@ -46,7 +47,7 @@
   <source media="(max-width: 700px)" srcset="profile/cards/streak-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
-  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,221 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
+  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,222 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
 </picture>
 </p>
 
@@ -82,6 +83,7 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/footer-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
   <img width="100%" src="profile/cards/footer-dark.svg" alt="git push origin main. Everything up-to-date.">
