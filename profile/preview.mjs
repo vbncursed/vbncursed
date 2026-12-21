@@ -24,7 +24,7 @@ function preview(markup) {
   main { border: 1px solid light-dark(#d1d9e0, #3d444d); border-radius: 6px; padding: 24px; }
   p { margin: 0 0 13px; line-height: 0; }
   p:last-child { margin-bottom: 0; }
-  img { max-width: 100%; height: auto; vertical-align: top; }
+  img { height: auto; vertical-align: top; }
   a { text-decoration: none; }
   a:focus-visible { outline-offset: 3px; }
   @media (max-width: 480px) { body { padding-inline: 8px; } main { padding: 8px; } }
@@ -44,7 +44,6 @@ function preview(markup) {
     document.documentElement.dataset.theme = theme;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
     for (const source of document.querySelectorAll('picture source')) {
-      if (source.getAttribute('srcset').endsWith('-mobile.svg')) continue;
       source.media = source.getAttribute('srcset').endsWith('-' + theme + '.svg') ? 'all' : 'not all';
     }
   }

@@ -43,27 +43,24 @@ export async function portrait(source) {
   return { ink, empty };
 }
 
-function renderPortrait(theme, themeName, photo, originX, originY, step, reveal = true) {
+export function header(theme, themeName, config, photo, label) {
   const { ink, empty } = photo;
   const inkColors = themeName === 'light' ? [...theme.portrait].reverse() : theme.portrait;
-  return Array.from({ length: side }, (_, column) => {
+  const mosaic = Array.from({ length: side }, (_, column) => {
     const background = [];
     const foreground = [];
     for (let row = 0; row < side; row += 1) {
       const index = row * side + column;
       const shade = Math.min(6, Math.floor(ink[index] * 7 / 256));
-      const x = originX + column * step;
-      const y = originY + row * step;
-      background.push(square(x, y, step - 1, theme.levels[0], 1.4));
-      if (!empty.has(index)) foreground.push(square(x, y, step - 1, inkColors[shade], 1.4));
+      const x = 49 + column * 8;
+      const y = 51 + row * 8;
+      background.push(square(x, y, 7, theme.levels[0], 1.4));
+      if (!empty.has(index)) foreground.push(square(x, y, 7, inkColors[shade], 1.4));
     }
-    const tiles = foreground.join('');
-    return background.join('') + (reveal ? show(tiles, 'pop', 230 + column * 20) : tiles);
+    return background.join('') + show(foreground.join(''), 'pop', 230 + column * 20);
   }).join('');
-}
 
-function renderName(theme, name, originX, originY, step, columns, reveal = true) {
-  const spelling = name.toUpperCase();
+  const spelling = config.name.toUpperCase();
   if (!/^[A-Z ]{1,8}$/.test(spelling) || !spelling.trim()) {
     throw new Error('The header needs a name with up to eight A–Z letters or spaces.');
   }
@@ -77,55 +74,35 @@ function renderName(theme, name, originX, originY, step, columns, reveal = true)
     }
   }
 
-  const size = Math.round(step * .75);
-  return Array.from({ length: columns }, (_, column) => {
+  const name = Array.from({ length: 50 }, (_, column) => {
     const background = [];
     const noise = [];
     const letters = [];
     const shine = [];
     for (let row = 0; row < 11; row += 1) {
-      const x = originX + column * step;
-      const y = originY + row * step;
+      const x = 424 + column * 16;
+      const y = 102 + row * 16;
       const random = Math.sin((column + 11) * 5.824 + (row + 1) * 41.643) ** 6;
-      background.push(square(x, y, size, theme.levels[0], 2));
+      background.push(square(x, y, 12, theme.levels[0], 2));
       if (random > .2) {
-        noise.push(square(x, y, size, theme.levels[random > .9 ? 2 : 1], 2));
+        noise.push(square(x, y, 12, theme.levels[random > .9 ? 2 : 1], 2));
       }
       if (match.has(`${column},${row}`)) {
-        letters.push(square(x, y, size, theme.levels[row <= 5 ? 4 : 3], 2));
-        shine.push(square(x, y, size, theme.shine, 2));
+        letters.push(square(x, y, 12, theme.levels[row <= 5 ? 4 : 3], 2));
+        shine.push(square(x, y, 12, theme.shine, 2));
       }
     }
-    const nameTiles = letters.join('');
     return background.join('') + show(noise.join(''), 'fade', column * 7)
-      + (reveal ? show(nameTiles, 'pop', 510 + column * 22) : nameTiles)
-      + show(shine.join(''), 'shine', column * 35);
+      + show(letters.join(''), 'pop', 510 + column * 22) + show(shine.join(''), 'shine', column * 35);
   }).join('');
-}
 
-export function header(theme, themeName, config, photo, label) {
   return [
     box(40, 42, 337, 337, 'none', 16, `stroke="${theme.border}" stroke-width="2"`),
-    renderPortrait(theme, themeName, photo, 49, 51, 8),
+    mosaic,
     box(401, 50, 2, 320, theme.border),
     label(`~/${config.username}  /  profile`, 424, 71, 21, theme.secondary),
-    renderName(theme, config.name, 424, 102, 16, 50),
+    name,
     show(label(config.role, 424, 325, 36), 'fade', 1000),
     show(label(config.location, 424, 360, 22, theme.secondary), 'fade', 1130),
-  ].join('');
-}
-
-export function mobileHeader(theme, themeName, config, photo, label) {
-  const columns = config.name.length * 6 + 2;
-  const step = Math.min(8, Math.floor(322 / columns));
-  const roleSize = Math.min(36, Math.floor(560 / (config.role.length * .6)));
-  return [
-    box(28, 27, 216, 216, 'none', 16, `stroke="${theme.border}" stroke-width="2"`),
-    renderPortrait(theme, themeName, photo, 36, 35, 5, false),
-    label(`@${config.username}`, 266, 61, 31, theme.accent),
-    renderName(theme, config.name, 266, 79, step, columns, false),
-    label(config.location, 266, 211, 28, theme.secondary),
-    box(30, 265, 570, 2, theme.border),
-    label(config.role, 315, 322, roleSize, theme.text, 'text-anchor="middle"'),
   ].join('');
 }

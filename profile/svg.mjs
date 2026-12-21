@@ -67,31 +67,23 @@ const animation = `
 @media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
 `;
 
-const paletteStyles = `.palette-light{display:none}
-@media(prefers-color-scheme:light){.palette-dark{display:none}.palette-light{display:inline}}\n`;
-
-export async function card({ width, height, title, theme, body, verticalGutter = 0 }) {
+export async function card({ width, height, title, theme, body }) {
   const characters = new Set([' ']);
-  const labelFor = (palette) => (value, x, y, size, fill = palette.text, attributes = '') => {
+  const label = (value, x, y, size, fill = theme.text, attributes = '') => {
     for (const character of String(value)) characters.add(character);
     return `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${attributes}>${escape(value)}</text>`;
   };
-  const backdrop = (palette) => box(1, 1, width - 2, height - 2, palette.card, 24,
-    `stroke="${palette.border}" stroke-width="2"`);
-  const content = theme
-    ? `${backdrop(theme)}\n${body(labelFor(theme))}`
-    : Object.entries(themes).map(([name, palette]) =>
-      `<g class="palette-${name}">${backdrop(palette)}${body(labelFor(palette), palette, name)}</g>`).join('\n');
+  const content = body(label);
   const font = await subsetFont(typeface, [...characters].join(''), { targetFormat: 'woff2' });
 
-  const imageHeight = height + verticalGutter;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${imageHeight}" viewBox="0 ${-verticalGutter / 2} ${width} ${imageHeight}" role="img">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
 <title>${escape(title)}</title>
 <style>
 @font-face{font-family:JetBrains;src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2')}
 text{font-family:JetBrains,monospace}
-${animation}${theme ? '' : paletteStyles}
+${animation}
 </style>
+${box(1, 1, width - 2, height - 2, theme.card, 24, `stroke="${theme.border}" stroke-width="2"`)}
 ${content}
 </svg>
 `;
