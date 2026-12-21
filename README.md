@@ -2,6 +2,7 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/header-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
   <img width="100%" src="profile/cards/header-dark.svg" alt="EDUARD (@vbncursed), Go Backend Engineer, Tyumen, Russia">
@@ -18,6 +19,7 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/stack-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg">
   <img width="100%" src="profile/cards/stack-dark.svg" alt="Tech stack. Go, gRPC, PostgreSQL, Redis, Kafka, Docker, Kubernetes, Linux, TypeScript, React, Rust, Swift, Python, ClickHouse, Prometheus, Grafana.">
@@ -26,22 +28,25 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/stats-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-  <img width="49%" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,100. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
+  <img width="410" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,101. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
 </picture>
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/languages-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
-  <img width="49%" src="profile/cards/languages-dark.svg" alt="Public repository languages. TypeScript: 35%. Go: 25%. JavaScript: 21%. Rust: 9%. Clojure: 3%. Other: 7%. ">
+  <img width="410" src="profile/cards/languages-dark.svg" alt="Public repository languages. TypeScript: 35%. Go: 25%. JavaScript: 21%. Rust: 9%. Clojure: 3%. Other: 7%. ">
 </picture>
 </p>
 
 <p align="center">
 <picture>
+  <source media="(max-width: 700px)" srcset="profile/cards/streak-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
-  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,219 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
+  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,220 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
 </picture>
 </p>
 
