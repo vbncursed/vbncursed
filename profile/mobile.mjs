@@ -79,13 +79,15 @@ export function mobileStreak(theme, label, {
       const y = 161 + row * 225;
       let lastMonth;
       let lastLabelX = -Infinity;
+      const monthAtLabelSpacing = weeks[2]?.contributionDays[0]?.date.slice(0, 7);
       return weeks.map(({ contributionDays }, index) => {
         const x = left + index * 21;
         const first = contributionDays[0];
         if (!first) return '';
         const month = first.date.slice(0, 7);
         let monthLabel = '';
-        if (month !== lastMonth && x - lastLabelX >= 60 && x + 52 <= right) {
+        const partialFirstMonth = index === 0 && monthAtLabelSpacing && month !== monthAtLabelSpacing;
+        if (!partialFirstMonth && month !== lastMonth && x - lastLabelX >= 60 && x + 52 <= right) {
           monthLabel = label(monthName.format(new Date(first.date)), x, y - 14, 28, theme.secondary);
           lastLabelX = x;
         }
