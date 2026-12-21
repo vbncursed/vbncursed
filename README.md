@@ -28,7 +28,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-  <img width="49%" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,104. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
+  <img width="49%" src="profile/cards/stats-dark.svg" alt="GitHub stats. Commits: 3,106. PRs: 115. Issues: 0. Stars: 3. Repos: 6. ">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
@@ -41,7 +41,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
-  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,223 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
+  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,225 contributions. Current streak: 5 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
 </picture>
 </p>
 
@@ -59,7 +59,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/vbncursed/rosneft"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img width="49%" src="profile/cards/project-3-dark.svg" alt="TerraScope. 3D scenes and virtual tours. First frame 4x faster with smaller preview textures. Go, gRPC, Redis Streams, React."></picture></a>
+<a href="https://github.com/vbncursed/rosneft"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img width="49%" src="profile/cards/project-3-dark.svg" alt="TerraScope. Go services for 3D uploads and file processing. Multi-tenant access control. Go, gRPC, Redis Streams, RBAC."></picture></a>
 <a href="https://github.com/vbncursed/lcc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img width="49%" src="profile/cards/project-4-dark.svg" alt="LCC Calculator. Ported an Excel model for pipeline life-cycle costs to a Rust and React web app. Rust, gRPC, React, Excel."></picture></a>
 </p>
 
