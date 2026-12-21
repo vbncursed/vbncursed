@@ -4,7 +4,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
-  <img width="100%" src="profile/cards/header-dark.svg" alt="EDUARD (@vbncursed), Go Backend Engineer, Tyumen, Russia">
+  <img width="100%" src="profile/cards/header-dark.svg" alt="vbncursed, Go Backend Engineer, Tyumen, Russia">
 </picture>
 </p>
 

@@ -11,6 +11,15 @@ const pixels = {
   S: '0F10100E01011E', T: '1F040404040404', U: '1111111111110E',
   V: '11111111110A04', W: '11111115151B11', X: '11110A040A1111',
   Y: '11110A04040404', Z: '1F01020408101F', ' ': '00000000000000',
+  a: '00000E010F110F', b: '1010161911111E', c: '00000E1110110E',
+  d: '01010D1311110F', e: '00000E111F100E', f: '0609091C080808',
+  g: '00000F11110F011E', h: '10101619111111', i: '04000C0404040E',
+  j: '0200060202120C', k: '10101214181412', l: '0C04040404040E',
+  m: '00001A15151515', n: '00001619111111', o: '00000E1111110E',
+  p: '00001E11111E10', q: '00000F11110F01', r: '00001619101010',
+  s: '00000F100E011E', t: '08081C08080906', u: '0000111111130D',
+  v: '00001111110A04', w: '0000111115150A', x: '0000110A040A11',
+  y: '00001111110F011E', z: '00001F0204081F',
 };
 
 const side = 40;
@@ -60,10 +69,14 @@ export function header(theme, themeName, config, photo, label) {
     return background.join('') + show(foreground.join(''), 'pop', 230 + column * 20);
   }).join('');
 
-  const spelling = config.name.toUpperCase();
-  if (!/^[A-Z ]{1,8}$/.test(spelling) || !spelling.trim()) {
-    throw new Error('The header needs a name with up to eight A–Z letters or spaces.');
+  const spelling = config.name;
+  if (!/^[A-Za-z ]{1,9}$/.test(spelling) || !spelling.trim()) {
+    throw new Error('The header needs a name with up to nine Latin letters or spaces.');
   }
+  const columns = Math.max(50, spelling.length * 6 + 3);
+  const step = Math.floor(800 / columns);
+  const pixel = step * .75;
+  const top = 102 + (16 - step) * 5;
   const match = new Set();
   for (const [offset, letter] of [...spelling].entries()) {
     const rows = pixels[letter].match(/../g).map((value) => parseInt(value, 16));
@@ -74,22 +87,22 @@ export function header(theme, themeName, config, photo, label) {
     }
   }
 
-  const name = Array.from({ length: 50 }, (_, column) => {
+  const name = Array.from({ length: columns }, (_, column) => {
     const background = [];
     const noise = [];
     const letters = [];
     const shine = [];
     for (let row = 0; row < 11; row += 1) {
-      const x = 424 + column * 16;
-      const y = 102 + row * 16;
+      const x = 424 + column * step;
+      const y = top + row * step;
       const random = Math.sin((column + 11) * 5.824 + (row + 1) * 41.643) ** 6;
-      background.push(square(x, y, 12, theme.levels[0], 2));
+      background.push(square(x, y, pixel, theme.levels[0], 2));
       if (random > .2) {
-        noise.push(square(x, y, 12, theme.levels[random > .9 ? 2 : 1], 2));
+        noise.push(square(x, y, pixel, theme.levels[random > .9 ? 2 : 1], 2));
       }
       if (match.has(`${column},${row}`)) {
-        letters.push(square(x, y, 12, theme.levels[row <= 5 ? 4 : 3], 2));
-        shine.push(square(x, y, 12, theme.shine, 2));
+        letters.push(square(x, y, pixel, theme.levels[row <= 5 ? 4 : 3], 2));
+        shine.push(square(x, y, pixel, theme.shine, 2));
       }
     }
     return background.join('') + show(noise.join(''), 'fade', column * 7)

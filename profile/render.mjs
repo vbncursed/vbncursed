@@ -43,8 +43,9 @@ function languageColor(color, fallback) {
   return /^#[0-9a-f]{6}$/i.test(color ?? '') ? color : fallback;
 }
 
+const identity = config.name === config.username ? config.username : `${config.name} (@${config.username})`;
 const headerId = section('header', full, 420,
-  `${config.name} (@${config.username}), ${config.role}, ${config.location}`,
+  `${identity}, ${config.role}, ${config.location}`,
   (theme, label, themeName) => header(theme, themeName, config, photo, label));
 
 const aboutId = section('about', full, 101 + config.about.length * 56,
