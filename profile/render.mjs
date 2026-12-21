@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { box, card, escape, icon, show, square, themes } from './svg.mjs';
-import { header, portrait } from './header.mjs';
+import { header, mobileHeader, portrait } from './header.mjs';
 import { languageShares, sampleData, streaks } from './metrics.mjs';
+import { mobileLanguages, mobileStack, mobileStats, mobileStreak, mobileWidth } from './mobile.mjs';
 
 const root = new URL('../', import.meta.url);
 const cardsDir = new URL('./cards/', import.meta.url);
@@ -26,8 +27,8 @@ const end = 'text-anchor="end"';
 const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 const sections = [];
 
-function section(id, width, height, alt, body, { url, displayWidth, verticalGutter } = {}) {
-  sections.push({ id, width, height, alt, body, url, displayWidth, verticalGutter });
+function section(id, width, height, alt, body, { url, displayWidth, verticalGutter, mobile } = {}) {
+  sections.push({ id, width, height, alt, body, url, displayWidth, verticalGutter, mobile });
   return id;
 }
 
@@ -45,7 +46,8 @@ function languageColor(color, fallback) {
 
 const headerId = section('header', full, 420,
   `${config.name} (@${config.username}), ${config.role}, ${config.location}`,
-  (theme, label, themeName) => header(theme, themeName, config, photo, label));
+  (theme, label, themeName) => header(theme, themeName, config, photo, label),
+  { mobile: { height: 355, body: (label, theme, themeName) => mobileHeader(theme, themeName, config, photo, label) } });
 
 const aboutId = section('about', full, 101 + config.about.length * 56,
   `About. ${config.about.map(({ message, date }) => `${message} (${date})`).join('. ')}`,
@@ -78,7 +80,12 @@ const stackId = section('stack', full, 95 + Math.ceil(config.stack.length / 8) *
       icon(logo, x + 45, y + 25, 42, theme.accent),
       label(name, x + 66, y + 105, 17, theme.text, center),
     ].join(''), 'flip', 130 + index * 72);
-  }).join(''));
+  }).join(''), {
+    mobile: {
+      height: 106 + Math.ceil(config.stack.length / 2) * 70,
+      body: (label, theme) => mobileStack(theme, label, config.stack),
+    },
+  });
 
 const stats = [
   ['Commits', data.stats.commits], ['PRs', data.stats.prs], ['Issues', data.stats.issues],
@@ -112,6 +119,9 @@ const statsId = section('stats', half, 374,
           + label(name, x, 347, 19, theme.secondary, center);
       }),
     ].join('');
+  }, {
+    displayWidth: 410,
+    mobile: { height: 501, verticalGutter: 14, body: (label, theme) => mobileStats(theme, label, stats, data.sample, format) },
   });
 
 const shares = languageShares(data.languages);
@@ -134,7 +144,13 @@ const languagesId = section('languages', half, 374,
       return show(square(320, y - 13, 15, languageColor(color, theme.accent), 3)
         + label(name, 348, y, 18) + label(`${percent}%`, 597, y, 18, theme.secondary, end), 'fade', 310 + index * 140);
     }) : [label('No language data available', 320, 124, 15, theme.secondary)]),
-  ].join(''));
+  ].join(''), {
+    displayWidth: 410,
+    mobile: {
+      height: 520, verticalGutter: 14,
+      body: (label, theme) => mobileLanguages(theme, label, shares, languageCells, data.sample, languageColor),
+    },
+  });
 
 const { calendar } = data;
 const { current, longest } = streaks(calendar.weeks);
@@ -186,6 +202,13 @@ const streakId = section('streak', full, 324,
           + label(detail, 1243, y + 24, 15, theme.secondary, end), 'fade', 300 + index * 215);
       }),
     ].join('');
+  }, {
+    mobile: {
+      height: 884,
+      body: (label, theme) => mobileStreak(theme, label, {
+        calendar, current, longest, streakOrder, levels, monthName, range, sample: data.sample, format,
+      }),
+    },
   });
 
 const projectsId = section('projects', full, 83, 'Selected projects',
@@ -253,10 +276,12 @@ const footerId = section('footer', full, 135, 'git push origin main. Everything 
   ].join(''));
 
 function picture(id) {
-  const { width, alt, url, displayWidth } = sections.find((entry) => entry.id === id);
+  const { width, alt, url, displayWidth, mobile } = sections.find((entry) => entry.id === id);
   const imageWidth = displayWidth ?? (width === full ? '100%' : '49%');
+  // GitHub overrides theme media queries when a user sets an explicit theme. Keep the width query independent.
+  const mobileSource = mobile ? `  <source media="(max-width: 700px)" srcset="profile/cards/${id}-mobile.svg">\n` : '';
   const markup = `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg">
+${mobileSource}  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${id}-light.svg">
   <img width="${imageWidth}" src="profile/cards/${id}-dark.svg" alt="${escape(alt)}">
 </picture>`;
@@ -269,12 +294,15 @@ const rows = [
   ...Array.from({ length: Math.ceil(projectIds.length / 2) }, (_, index) => projectIds.slice(index * 2, index * 2 + 2)),
   linkIds, [footerId],
 ];
-const generated = await Promise.all(sections.flatMap(({ id, width, height, alt, body, verticalGutter }) =>
-  Object.entries(themes).map(async ([themeName, theme]) => ({
+const generated = await Promise.all(sections.flatMap(({ id, width, height, alt, body, verticalGutter, mobile }) => {
+  const variants = Object.entries(themes).map(async ([themeName, theme]) => ({
     name: `${id}-${themeName}.svg`,
     svg: await card({ width, height, title: alt, theme, verticalGutter, body: (label) => body(theme, label, themeName) }),
-  })),
-));
+  }));
+  if (mobile) variants.push(card({ ...mobile, width: mobileWidth, title: alt })
+    .then((svg) => ({ name: `${id}-mobile.svg`, svg })));
+  return variants;
+}));
 
 await mkdir(cardsDir, { recursive: true });
 await Promise.all(generated.map(({ name, svg }) => writeFile(new URL(name, cardsDir), svg)));

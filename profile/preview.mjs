@@ -44,6 +44,7 @@ function preview(markup) {
     document.documentElement.dataset.theme = theme;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
     for (const source of document.querySelectorAll('picture source')) {
+      if (source.getAttribute('srcset').endsWith('-mobile.svg')) continue;
       source.media = source.getAttribute('srcset').endsWith('-' + theme + '.svg') ? 'all' : 'not all';
     }
   }
