@@ -113,12 +113,12 @@
     {
       "name": "TerraScope",
       "url": "https://github.com/vbncursed/rosneft",
-      "description": "3D scenes and virtual tours. First frame 4x faster with smaller preview textures.",
+      "description": "Go services for 3D uploads and file processing. Multi-tenant access control.",
       "language": "Go",
       "tags": [
         "gRPC",
         "Redis Streams",
-        "React"
+        "RBAC"
       ]
     },
     {
