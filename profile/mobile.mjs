@@ -11,6 +11,35 @@ function title(theme, label, name, sample = false) {
     + (sample ? label('Sample data', right, 55, 23, theme.secondary, end) : '');
 }
 
+export function mobileAbout(theme, label, commits) {
+  return title(theme, label, 'git log --graph') + commits.map(({ hash, date, lines, y }, index) => {
+    const next = commits[index + 1];
+    const railHeight = next ? next.y - y : 0;
+    const dotY = y - 10;
+    return [
+      railHeight ? box(left + 8, dotY, 2, railHeight, theme.border)
+        + show(box(left + 8, dotY, 2, railHeight, theme.levels[3]), 'draw', 220 + index * 190) : '',
+      square(left + 1, dotY - 8, 16, theme.accent, 4),
+      label(hash, left + 35, y, 27, theme.accent),
+      index === 0 ? label('(HEAD -> main)', left + 194, y, 25, theme.secondary) : '',
+      label(date, right, y, 27, theme.secondary, end),
+      ...lines.map((line, row) => label(line, left + 35, y + 40 + row * 39, 32)),
+    ].join('');
+  }).join('');
+}
+
+export function mobileFooter(theme, label) {
+  return [
+    title(theme, label, 'git push origin main'),
+    ...Array.from({ length: 28 }, (_, index) => {
+      const x = left + index * 20;
+      return square(x, 83, 16, theme.levels[0], 3)
+        + show(square(x, 83, 16, theme.levels[2 + Math.floor(index / 10)], 3), 'pop', 110 + index * 45);
+    }),
+    label('Everything up-to-date', left, 149, 32, theme.text),
+  ].join('');
+}
+
 export function mobileStack(theme, label, tools) {
   return title(theme, label, 'Tech stack') + tools.map(({ name, icon: logo }, index) => {
     const x = left + index % 2 * 286;

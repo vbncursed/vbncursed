@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { box, card, escape, icon, show, square, themes } from './svg.mjs';
 import { header, mobileHeader, portrait } from './header.mjs';
 import { languageShares, sampleData, streaks } from './metrics.mjs';
-import { mobileLanguages, mobileStack, mobileStats, mobileStreak, mobileWidth } from './mobile.mjs';
+import { mobileAbout, mobileFooter, mobileLanguages, mobileStack, mobileStats, mobileStreak, mobileWidth } from './mobile.mjs';
 
 const root = new URL('../', import.meta.url);
 const cardsDir = new URL('./cards/', import.meta.url);
@@ -49,16 +49,26 @@ const headerId = section('header', full, 420,
   (theme, label, themeName) => header(theme, themeName, config, photo, label),
   { mobile: { height: 355, body: (label, theme, themeName) => mobileHeader(theme, themeName, config, photo, label) } });
 
-const aboutId = section('about', full, 101 + config.about.length * 56,
-  `About. ${config.about.map(({ message, date }) => `${message} (${date})`).join('. ')}`,
+const aboutCommits = config.about.map(({ message, date }) => ({
+  message, date, hash: createHash('sha256').update(message).digest('hex').slice(0, 7),
+}));
+let mobileAboutY = 108;
+const mobileCommits = aboutCommits.map(({ message, date, hash }) => {
+  const lines = wrap(message, 28);
+  const y = mobileAboutY;
+  mobileAboutY += 85 + (lines.length - 1) * 39;
+  return { date, hash, lines, y };
+});
+
+const aboutId = section('about', full, 101 + aboutCommits.length * 56,
+  `About. ${aboutCommits.map(({ message, date }) => `${message} (${date})`).join('. ')}`,
   (theme, label) => [
     heading(theme, label, 'git log --graph'),
     box(40, 71, 1200, 2, theme.border),
-    ...config.about.map(({ message, date }, index) => {
+    ...aboutCommits.map(({ message, date, hash }, index) => {
       const y = 110 + index * 56;
-      const hash = createHash('sha256').update(message).digest('hex').slice(0, 7);
       const delay = 220 + index * 225;
-      const rail = index < config.about.length - 1
+      const rail = index < aboutCommits.length - 1
         ? show(box(49, y, 2, 56, theme.levels[3]), 'draw', delay + 230) : '';
       return rail + show([
         square(43, y - 6, 14, index === 0 ? theme.levels[4] : theme.levels[3], 3),
@@ -68,7 +78,7 @@ const aboutId = section('about', full, 101 + config.about.length * 56,
         label(date, 1160, y + (index === 0 ? 34 : 7), 17, theme.secondary, end),
       ].join(''), 'fade', delay);
     }),
-  ].join(''));
+  ].join(''), { mobile: { height: mobileAboutY - 8, body: (label, theme) => mobileAbout(theme, label, mobileCommits) } });
 
 const stackId = section('stack', full, 95 + Math.ceil(config.stack.length / 8) * 150,
   `Tech stack. ${config.stack.map(({ name }) => name).join(', ')}.`,
@@ -273,7 +283,7 @@ const footerId = section('footer', full, 135, 'git push origin main. Everything 
       );
     }),
     show(label('Everything up-to-date', 1239, 91, 25, theme.text, end), 'fade', 1570),
-  ].join(''));
+  ].join(''), { mobile: { height: 183, body: (label, theme) => mobileFooter(theme, label) } });
 
 function picture(id) {
   const { width, alt, url, displayWidth, mobile } = sections.find((entry) => entry.id === id);
