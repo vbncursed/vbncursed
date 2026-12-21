@@ -26,8 +26,8 @@ const end = 'text-anchor="end"';
 const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 const sections = [];
 
-function section(id, width, height, alt, body, url) {
-  sections.push({ id, width, height, alt, body, url });
+function section(id, width, height, alt, body, { url, displayWidth, verticalGutter } = {}) {
+  sections.push({ id, width, height, alt, body, url, displayWidth, verticalGutter });
   return id;
 }
 
@@ -202,38 +202,42 @@ function wrap(value, size) {
 }
 
 const fallbackLanguages = { Go: '#00ADD8', Rust: '#DEA584', Swift: '#F05138', TypeScript: '#3178C6' };
+const projectDescriptions = config.projects.map(({ description }) => wrap(description, 29));
+const descriptionRows = Math.max(3, ...projectDescriptions.map((lines) => lines.length));
+const projectLanguageY = 235 + (descriptionRows - 3) * 39;
+const projectTagsY = projectLanguageY + 19;
+
 const projectIds = config.projects.map((project, index) => {
   const projectIcon = new URL(project.url).hostname === 'github.com' ? 'Git' : 'Globe';
-  const lines = wrap(project.description, 48);
-  if (lines.length > 2) throw new Error(`Shorten the description for ${project.name} to two lines.`);
   const alt = `${project.name}. ${project.description} ${project.language}, ${project.tags.join(', ')}.`;
-  return section(`project-${index + 1}`, half, 219, alt, (theme, label) => {
+  return section(`project-card-${index + 1}`, half, projectTagsY + 66, alt, (theme, label) => {
     let tagX = 33;
     return [
-      icon(projectIcon, 33, 37, 25, theme.accent),
-      label(project.name, 74, 57, 29),
-      label('->', 589, 57, 22, theme.secondary, end),
-      show(label('->', 589, 57, 22, theme.accent, end), 'fade', 130 + index * 170),
-      ...lines.map((line, row) => label(line, 33, 101 + row * 24, 19, theme.secondary)),
-      square(34, 141, 12, languageColor(fallbackLanguages[project.language], theme.accent), 3),
-      label(project.language, 55, 153, 17),
+      icon(projectIcon, 33, 34, 34, theme.accent),
+      label(project.name, 81, 67, 40),
+      label('->', 597, 65, 30, theme.secondary, end),
+      show(label('->', 597, 65, 30, theme.accent, end), 'fade', 130 + index * 170),
+      ...projectDescriptions[index].map((line, row) => label(line, 33, 115 + row * 39, 32, theme.secondary)),
+      square(35, projectLanguageY - 19, 17, languageColor(fallbackLanguages[project.language], theme.accent), 3),
+      label(project.language, 65, projectLanguageY, 29),
       ...project.tags.map((tag) => {
-        const width = tag.length * 10 + 22;
-        const chip = box(tagX, 173, width, 28, theme.chip, 6) + label(tag, tagX + 11, 192, 15, theme.secondary);
-        tagX += width + 9;
+        const width = tag.length * 18 + 24;
+        const chip = box(tagX, projectTagsY, width, 43, theme.chip, 7)
+          + label(tag, tagX + 12, projectTagsY + 31, 29, theme.secondary);
+        tagX += width + 8;
         return chip;
       }),
     ].join('');
-  }, project.url);
+  }, { url: project.url, displayWidth: 410, verticalGutter: 16 });
 });
 
-const linkIds = config.links.map((link, index) => section(`link-${index + 1}`, small, 82, link.name,
+const linkIds = config.links.map((link, index) => section(`contact-button-${index + 1}`, small, 112, link.name,
   (theme, label) => [
-    icon(link.icon, 24, 25, 31, theme.accent),
-    label(link.name, 71, 50, 25),
-    label('->', 275, 49, 20, theme.secondary, end),
-    show(label('->', 275, 49, 20, theme.accent, end), 'fade', 130 + index * 170),
-  ].join(''), link.url));
+    icon(link.icon, 18, 39, 34, theme.accent),
+    label(link.name, 64, 67, 32),
+    label('->', 282, 65, 26, theme.secondary, end),
+    show(label('->', 282, 65, 26, theme.accent, end), 'fade', 130 + index * 170),
+  ].join(''), { url: link.url, displayWidth: 144, verticalGutter: 14 }));
 
 const footerId = section('footer', full, 135, 'git push origin main. Everything up-to-date.',
   (theme, label) => [
@@ -249,12 +253,12 @@ const footerId = section('footer', full, 135, 'git push origin main. Everything 
   ].join(''));
 
 function picture(id) {
-  const { width, alt, url } = sections.find((entry) => entry.id === id);
-  const percent = width === full ? 100 : width === half ? 49 : 23;
+  const { width, alt, url, displayWidth } = sections.find((entry) => entry.id === id);
+  const imageWidth = displayWidth ?? (width === full ? '100%' : '49%');
   const markup = `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${id}-light.svg">
-  <img width="${percent}%" src="profile/cards/${id}-dark.svg" alt="${escape(alt)}">
+  <img width="${imageWidth}" src="profile/cards/${id}-dark.svg" alt="${escape(alt)}">
 </picture>`;
   // GitHub underlines whitespace between the tags inside a linked picture.
   return url ? `<a href="${escape(url)}">${markup.replace(/>\s+</g, '><')}</a>` : markup;
@@ -265,10 +269,10 @@ const rows = [
   ...Array.from({ length: Math.ceil(projectIds.length / 2) }, (_, index) => projectIds.slice(index * 2, index * 2 + 2)),
   linkIds, [footerId],
 ];
-const generated = await Promise.all(sections.flatMap(({ id, width, height, alt, body }) =>
+const generated = await Promise.all(sections.flatMap(({ id, width, height, alt, body, verticalGutter }) =>
   Object.entries(themes).map(async ([themeName, theme]) => ({
     name: `${id}-${themeName}.svg`,
-    svg: await card({ width, height, title: alt, theme, body: (label) => body(theme, label, themeName) }),
+    svg: await card({ width, height, title: alt, theme, verticalGutter, body: (label) => body(theme, label, themeName) }),
   })),
 ));
 

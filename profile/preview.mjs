@@ -24,7 +24,7 @@ function preview(markup) {
   main { border: 1px solid light-dark(#d1d9e0, #3d444d); border-radius: 6px; padding: 24px; }
   p { margin: 0 0 13px; line-height: 0; }
   p:last-child { margin-bottom: 0; }
-  img { height: auto; vertical-align: top; }
+  img { max-width: 100%; height: auto; vertical-align: top; }
   a { text-decoration: none; }
   a:focus-visible { outline-offset: 3px; }
   @media (max-width: 480px) { body { padding-inline: 8px; } main { padding: 8px; } }

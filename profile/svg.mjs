@@ -67,7 +67,7 @@ const animation = `
 @media(prefers-reduced-motion:reduce){.motion{animation:none!important}}
 `;
 
-export async function card({ width, height, title, theme, body }) {
+export async function card({ width, height, title, theme, body, verticalGutter = 0 }) {
   const characters = new Set([' ']);
   const label = (value, x, y, size, fill = theme.text, attributes = '') => {
     for (const character of String(value)) characters.add(character);
@@ -76,7 +76,8 @@ export async function card({ width, height, title, theme, body }) {
   const content = body(label);
   const font = await subsetFont(typeface, [...characters].join(''), { targetFormat: 'woff2' });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+  const imageHeight = height + verticalGutter;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${imageHeight}" viewBox="0 ${-verticalGutter / 2} ${width} ${imageHeight}" role="img">
 <title>${escape(title)}</title>
 <style>
 @font-face{font-family:JetBrains;src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2')}
