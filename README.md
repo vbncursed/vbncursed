@@ -41,7 +41,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg">
-  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,330 contributions. Current streak: 8 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
+  <img width="100%" src="profile/cards/streak-dark.svg" alt="GitHub contribution calendar. 3,330 contributions. Current streak: 0 days. Longest streak: 11 days, Sep 1 - Sep 11. ">
 </picture>
 </p>
 
